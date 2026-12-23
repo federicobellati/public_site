@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062b35">
+  <meta name="description" content="Disponibilità delle risorse del network ISMAR sulla mappa d'Italia.">
+  <title>Network status — CNR ISMAR</title>
+  <link rel="icon" href="assets/brand/ismar.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/manrope-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="network-status.css">
+  <script src="network-status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto">Vai alla mappa del network</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="CNR ISMAR — pagina iniziale">
+      <img class="brand-cnr" src="assets/brand/cnr.svg" alt="" width="53" height="50">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <img class="brand-ismar" src="assets/brand/ismar.svg" alt="" width="50" height="51">
+      <span class="brand-name" aria-hidden="true">CNR<br>ISMAR</span>
+    </a>
+    <h1>Network status</h1>
+  </header>
+  <main id="contenuto" class="main facilities-main network-main" tabindex="-1">
+    <nav class="breadcrumb" aria-label="Percorso di navigazione">
+      <a href="./">Dati e servizi</a>
+      <span aria-hidden="true">&gt;</span>
+      <span aria-current="page">Network status</span>
+    </nav>
+    <div class="facilities-intro network-intro">
+      <h2>disponibilità delle risorse del network ISMAR</h2>
+      <ul class="network-legend" aria-label="Legenda degli stati">
+        <li><span class="network-dot" data-status="unknown" aria-hidden="true"></span> Non rilevato</li>
+        <li><span class="network-dot" data-status="up" aria-hidden="true"></span> Disponibile</li>
+        <li><span class="network-dot" data-status="down" aria-hidden="true"></span> Non disponibile</li>
+        <li><span class="network-radio-key" aria-hidden="true"></span> Ponte radio</li>
+        <li><span class="network-fiber-key" aria-hidden="true"></span> Fibra</li>
+      </ul>
+    </div>
+    <div class="network-grid">
+      <section class="network-panel network-national" aria-labelledby="italy-title">
+        <div class="network-panel-heading"><h3 id="italy-title">Italia</h3></div>
+        <div id="italy-map" class="network-map" aria-label="Vista nazionale">
+          <img class="network-outline" src="assets/maps/italy-outline.svg" alt="Contorno dell'Italia" width="760" height="920">
+          <div class="network-markers"></div>
+          <div class="network-tooltip" role="tooltip" hidden></div>
+        </div>
+      </section>
+      <section class="network-panel network-lagoon" id="lagoon-panel" aria-labelledby="lagoon-title">
+        <div class="network-panel-heading">
+          <h3 id="lagoon-title" tabindex="-1">Laguna di Venezia</h3>
+          <div class="network-controls" aria-label="Ingrandimento mappa">
+            <button type="button" id="zoom-out" aria-label="Riduci ingrandimento" title="Riduci ingrandimento">−</button>
+            <button type="button" id="zoom-in" aria-label="Aumenta ingrandimento" title="Aumenta ingrandimento">+</button>
+            <button type="button" id="zoom-reset" class="network-reset" aria-label="Ripristina vista iniziale" title="Ripristina vista iniziale">↺</button>
+          </div>
+        </div>
+        <div id="lagoon-map" class="network-map network-map-detail" aria-label="Dettaglio della Laguna di Venezia">
+          <img class="network-outline" src="assets/maps/venice-lagoon-outline.svg" alt="Contorni stilizzati della Laguna di Venezia e della costa adriatica">
+          <svg class="network-radio-links" role="img" aria-label="Collegamenti radio e in fibra"></svg>
+          <div class="network-markers"></div>
+          <div class="network-tooltip" role="tooltip" hidden></div>
+        </div>
+        <p class="network-map-note">Passa sui punti per visualizzare il nome. Ingrandisci e trascina per esplorare la mappa.</p>
+        <p class="network-map-note">Il colore dei collegamenti dipende dallo stato delle risorse alle due estremità.</p>
+        <p class="network-map-source">Cartografia: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a></p>
+      </section>
+    </div>
+    <section class="network-panel network-services" aria-labelledby="services-title">
+      <div class="network-panel-heading"><h3 id="services-title">Server e servizi</h3></div>
+      <ul class="network-service-list">
+        <li data-service="aaot-lisc2"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>AAOT-LISC2</span></li>
+        <li data-service="marea-comune-venezia"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>marea.comune.venezia.it</span></li>
+        <li data-service="dataregistry-lteritalia"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>dataregistry.lteritalia.it</span></li>
+        <li data-service="api-allmeteo"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>api.allmeteo.com</span></li>
+        <li data-service="upload1-corr-tek"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>upload1.corr-tek.eu</span></li>
+        <li data-service="floodcam"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>floodcam.ve.ismar.cnr.it</span></li>
+        <li data-service="ismar-bo-db"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>192.167.168.45 (ISMAR-BO DB)</span></li>
+        <li data-service="ismar-ts-db"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>150.178.68.195 (ISMAR-TS DB)</span></li>
+        <li data-service="nortek-awac-ftp"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>192.168.14.21 (NORTEK AWAC FTP)</span></li>
+        <li data-service="sentinel-v"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>10.11.101.8 (SENTINEL V)</span></li>
+        <li data-service="etgfirenzecloud"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>etgfirenzecloud.com</span></li>
+        <li data-service="wispcloud"><span class="network-dot" data-status="unknown" role="img" aria-label="Non rilevato" title="Non rilevato"></span><span>wispcloud.waterinsight.nl</span></li>
+      </ul>
+    </section>
+    <noscript><p>Attiva JavaScript per visualizzare i punti del network.</p></noscript>
+  </main>
+  <footer class="site-footer">
+    <span>CNR — ISMAR</span>
+    <div class="footer-actions"><a href="https://www.ismar.cnr.it/">ISMAR</a></div>
+  </footer>
+</body>
+</html>

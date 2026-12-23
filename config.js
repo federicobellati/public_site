@@ -105,6 +105,14 @@ window.ISMAR_PORTAL = {
       href: "./repositories.html",
       icon: "git-branch",
       animation: "repositories"
+    },
+    {
+      id: "network-status",
+      title: "Network status",
+      description: "disponibilità delle risorse del network ISMAR",
+      href: "./network-status.html",
+      icon: "network-status",
+      animation: "network-status"
     }
   ],
   somTiles: [

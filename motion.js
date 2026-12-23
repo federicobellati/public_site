@@ -601,7 +601,25 @@
     });
   }
 
-  const draw = { observatory, servers, map, models, infrastructure, facilities, policy, chatbot, resources, repositories };
+  // Illustrative network traffic, independent of the actual resource status.
+  function networkStatus(ctx, t, active) {
+    const nodes = [[263, 57], [395, 35], [534, 64], [300, 149], [437, 112], [574, 146]];
+    const links = [[0, 1], [0, 3], [0, 4], [1, 2], [1, 4], [2, 4], [2, 5], [3, 4], [4, 5]];
+    links.forEach(([a, b], i) => {
+      const [x0, y0] = nodes[a], [x1, y1] = nodes[b];
+      stroke(ctx, indigo, .48, 1.4);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      const phase = (t * .25 + i * .137) % 1;
+      dot(ctx, x0 + (x1 - x0) * phase, y0 + (y1 - y0) * phase, 2.8, aqua, .9);
+    });
+    nodes.forEach(([x, y], i) => {
+      const phase = (t * .32 + i * .17) % 1;
+      ring(ctx, x, y, 10 + phase * 14, (1 - phase) * (active ? .75 : .38));
+      ring(ctx, x, y, 7.5, .82);
+      dot(ctx, x, y, 3.8, i === 4 ? aqua : indigo, 1);
+    });
+  }
+  const draw = { observatory, servers, map, models, infrastructure, facilities, policy, chatbot, resources, repositories, "network-status": networkStatus };
 
   function paint(scene, time) {
     const { ctx, canvas, width, height } = scene;
@@ -615,7 +633,7 @@
       return;
     }
     const horizontalScale = canvas.width / 640;
-    if (["infrastructure", "facilities", "policy", "chatbot", "resources", "repositories"].includes(scene.kind)) {
+    if (["infrastructure", "facilities", "policy", "chatbot", "resources", "repositories", "network-status"].includes(scene.kind)) {
       // Preserve instrument and module proportions, including on small phones.
       const scale = Math.min(horizontalScale, canvas.height / 200);
       ctx.translate((canvas.width - 640 * scale) / 2, (canvas.height - 200 * scale) / 2);
